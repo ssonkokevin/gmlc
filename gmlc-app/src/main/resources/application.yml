@@ -39,6 +39,11 @@ gmlc:
   # and an MME; MAP uses the SS7 face towards the HLR, MSC and SGSN below.
   location:
     transport: ${GMLC_LOCATION_TRANSPORT:DIAMETER}
+  # NAMF uses the 5G AMF Namf_Location API. This static target is for the
+  # single-core lab; production AMF resolution and OAuth2 are separate work.
+  namf:
+    amf-url: ${GMLC_NAMF_AMF_URL:}
+    timeout-ms: ${GMLC_NAMF_TIMEOUT_MS:8000}
   # Diameter SLh/SLg towards the HSS and the MME. An empty peer-host leaves the
   # clients in the fail-closed "not configured" state: requests end with
   # SIGNALLING_NOT_CONFIGURED rather than a guessed position.

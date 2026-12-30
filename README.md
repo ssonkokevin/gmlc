@@ -7,9 +7,13 @@ the HSS, MME, HLR and MSC/SGSN.
 It is a separate service from the core (`github.com/ssonkokevin/5gcore`, where
 the MME LCS function, E-SMLC and LMF live). The two are meant to talk over
 standard 3GPP interfaces only - SLh and SLg over Diameter, MAP for 2G/3G, and
-`Ngmlc_Location` over SBI - and share no code. This build implements SLh, SLg
-and MAP; the SBI interfaces (NL2 `Namf_Location`, NL5 NEF, NL6 `Nudm_UECM`) are
-listed in the console as NOT_BUILT and are not claimed.
+`Ngmlc_Location` over SBI - and share no code. SLh, SLg and MAP are implemented.
+A first synchronous NL2 `Namf_Location` lab path is being added: GMLC calls a
+configured AMF, which discovers the LMF through NRF. It requires a real
+configured location provider and a standards-shaped result; it does not supply
+radio positioning. The AMF URL is static and SBI OAuth2/TLS and dynamic serving
+AMF discovery are still required for operator deployment. NL5 NEF and NL6
+`Nudm_UECM` remain unbuilt.
 
 The split is recorded with its reasoning in the core repository under
 `docs/location/DECISIONS.md` (decisions D1-D17).
@@ -25,6 +29,7 @@ The split is recorded with its reasoning in the core repository under
 | Per-second and per-day quotas, audited refusals | **Built and tested** |
 | Consent: grant, read, revoke, expiry, emergency override | **Built and tested** |
 | Le location API, request state machine, CDRs | **Built and tested**; answers cell-ID from the cell plan over Diameter or MAP, fails closed otherwise |
+| 5G NAMF ProvidePositioningInfo -> NRF-discovered NLMF | Lab path implementation; targeted tests pending, static GMLC AMF URL |
 | Authoritative cell database, coverage geometry, CSV import with dry-run | **Built and tested** |
 | Diameter SLh RIR and SLg PLR/PLA clients, CER/CEA, TCP framing | **Built and tested**; fail closed until a peer is configured |
 | MAP codecs (SRILCS, PSL, ATI), GAD circles, SCCP and M3UA framing | **Built and tested** |

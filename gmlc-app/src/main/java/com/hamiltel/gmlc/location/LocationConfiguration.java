@@ -11,6 +11,9 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.net.http.HttpClient;
+
 /**
  * One locator bean, selected by {@code gmlc.location.transport}. Building only
  * the chosen locator keeps a single {@link LocationLocator} available for
@@ -18,7 +21,7 @@ import org.springframework.context.annotation.Configuration;
  * rather than a fallback race between two clients.
  */
 @Configuration
-@EnableConfigurationProperties({LocationProperties.class, MapProperties.class})
+@EnableConfigurationProperties({LocationProperties.class, MapProperties.class, NamfProperties.class})
 public class LocationConfiguration {
 
     @Bean
@@ -29,9 +32,12 @@ public class LocationConfiguration {
     @Bean
     public LocationLocator locationLocator(LocationProperties location, SlhClient slh,
                                            SlgClient slg, MapClient mapClient,
-                                           CellSelector cells) {
-        return location.map()
-                ? new MapCellLocator(mapClient, cells)
+                                           CellSelector cells, NamfProperties namf,
+                                           ObjectMapper json) {
+        if (location.namf()) {
+            return new NamfCellLocator(namf, HttpClient.newBuilder().build(), json);
+        }
+        return location.map() ? new MapCellLocator(mapClient, cells)
                 : new DiameterCellLocator(slh, slg, cells);
     }
 }

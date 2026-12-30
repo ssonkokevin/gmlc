@@ -131,11 +131,30 @@
       "default": "DIAMETER",
       "secret": false,
       "required": false,
-      "clause": "Le interface transport: DIAMETER (SLh/SLg) or MAP (SS7)",
+      "clause": "Le interface transport: DIAMETER (SLh/SLg), MAP (SS7), or NAMF (5G SBI)",
       "values": [
         "DIAMETER",
-        "MAP"
+        "MAP",
+        "NAMF"
       ]
+    },
+    {
+      "name": "GMLC_NAMF_AMF_URL",
+      "group": "namf",
+      "type": "string",
+      "default": "",
+      "secret": false,
+      "required": false,
+      "clause": "Configured AMF API root for the single-core 5G lab; production discovery and OAuth2 remain pending"
+    },
+    {
+      "name": "GMLC_NAMF_TIMEOUT_MS",
+      "group": "namf",
+      "type": "integer",
+      "default": "8000",
+      "secret": false,
+      "required": false,
+      "clause": "Timeout for the synchronous Namf_Location request"
     },
     {
       "name": "GMLC_M3UA_HOST",
