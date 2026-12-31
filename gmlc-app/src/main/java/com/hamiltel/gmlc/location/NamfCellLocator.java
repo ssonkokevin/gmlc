@@ -107,7 +107,7 @@ public class NamfCellLocator implements LocationLocator {
             return new LocationEstimate("NR", method, "CIRCLE",
                     latitude, longitude, uncertaintyM,
                     0, null, age.asInt(), fulfilled, query.accuracyMeters(),
-                    null, "NLMF", null, Instant.parse(timestamp.asText()), List.of("NAMF_PROVIDE_POS_INFO"));
+                    null, "LMF", null, Instant.parse(timestamp.asText()), List.of("NAMF_PROVIDE_POS_INFO"));
         } catch (RuntimeException e) {
             throw new SignallingException("NAMF_INVALID_RESPONSE", "AMF returned invalid location values", e);
         }
